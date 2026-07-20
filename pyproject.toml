@@ -1,0 +1,58 @@
+# https://www.python.org/dev/peps/pep-0518/#file-format
+
+[tool.uv]
+exclude-newer = "7 days"
+
+# https://docs.astral.sh/ruff/settings/
+[tool.ruff]
+line-length = 132
+target-version = "py312"
+
+[tool.ruff.lint]
+fixable = ["ALL"]
+
+# https://docs.astral.sh/ruff/rules/
+select = [
+  "AIR",
+  "ASYNC",
+  "ARG",
+  "BLE",
+  "C",
+  "E",
+  "F",
+  "FBT",
+  "FLY",
+  "FURB",
+  "I",
+  "N",
+  "PERF",
+  "PGH",
+  "PL",
+  "Q",
+  "R",
+  "RUF",
+  "S",
+  "TID",
+  "UP",
+  "W",
+  "YTT",
+]
+
+ignore = [
+  "E501",
+  "FBT002",
+  "PERF401",
+  "PLR2004",
+  "S311",
+  "S603",
+  "S608",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/__init__.py" = ["F401"]
+".astro/test_dag_integrity_default.py" = ["ARG001", "ARG002"]
+"tests/*" = [
+  "S101",
+  "S105",
+  "S602",
+  ]
